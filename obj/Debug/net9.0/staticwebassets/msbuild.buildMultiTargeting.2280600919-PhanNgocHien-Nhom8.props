@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\2280600919-PhanNgocHien-Nhom8.props" />
+</Project>

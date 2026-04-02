@@ -1,0 +1,16 @@
+﻿@model Voucher
+@{
+    ViewData["Title"] = "Xác nhận Xóa Voucher"; Layout = "_AdminLayout";
+}
+
+<h1>@ViewData["Title"]</h1>
+<h3 class="text-danger">Bạn có chắc chắn muốn xóa voucher này không?</h3>
+<div>
+    <h4>Mã: @Model.Code</h4>
+    <hr />
+    <form asp-action="DeleteVoucher">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Xóa Vĩnh Viễn" class="btn btn-danger" /> |
+        <a asp-action="Vouchers">Quay lại danh sách</a>
+    </form>
+</div>

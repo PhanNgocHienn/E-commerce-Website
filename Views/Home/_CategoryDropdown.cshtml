@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Category>
+@{
+    var currentPriceFilter = ViewData["CurrentPriceFilter"] as string;
+}
+
+@foreach (var category in Model)
+{
+    var hasSubCategories = category.SubCategories != null && category.SubCategories.Any();
+
+    <li class="@(hasSubCategories ? "dropdown-submenu" : "")">
+        @if (hasSubCategories)
+        {
+            <a class="dropdown-item dropdown-toggle" href="#">
+                @category.Name
+            </a>
+            <ul class="dropdown-menu">
+                <li>
+                    <a class="dropdown-item fw-bold" asp-action="Index"
+                       asp-route-categoryId="@category.Id"
+                       asp-route-priceFilter="@currentPriceFilter"
+                       asp-route-page="1">
+                        Xem tất cả "@category.Name"
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                @await Html.PartialAsync("_CategoryDropdown", category.SubCategories, ViewData)
+            </ul>
+        }
+        else
+        {
+            <a class="dropdown-item" asp-action="Index"
+               asp-route-categoryId="@category.Id"
+               asp-route-priceFilter="@currentPriceFilter"
+               asp-route-page="1">
+                @category.Name
+            </a>
+        }
+    </li>
+}

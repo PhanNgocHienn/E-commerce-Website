@@ -1,0 +1,153 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|c:\\users\\phan ngoc hien\\source\\repos\\2280600919-phanngochien-nhom8\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|solutionrelative:models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|c:\\users\\phan ngoc hien\\source\\repos\\2280600919-phanngochien-nhom8\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|c:\\users\\phan ngoc hien\\source\\repos\\2280600919-phanngochien-nhom8\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|solutionrelative:views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|c:\\users\\phan ngoc hien\\source\\repos\\2280600919-phanngochien-nhom8\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|c:\\users\\phan ngoc hien\\source\\repos\\2280600919-phanngochien-nhom8\\views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|solutionrelative:views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|c:\\users\\phan ngoc hien\\source\\repos\\2280600919-phanngochien-nhom8\\views\\home\\_categoryfilter.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|solutionrelative:views\\home\\_categoryfilter.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|c:\\users\\phan ngoc hien\\source\\repos\\2280600919-phanngochien-nhom8\\views\\home\\_categorydropdown.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|solutionrelative:views\\home\\_categorydropdown.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|c:\\users\\phan ngoc hien\\source\\repos\\2280600919-phanngochien-nhom8\\views\\chat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{CCBEA5C2-D24E-4864-98ED-37FB4E5D26BC}|2280600919-PhanNgocHien-Nhom8.csproj|solutionrelative:views\\chat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Category.cs",
+              "DocumentMoniker": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Models\\Category.cs",
+              "RelativeDocumentMoniker": "Models\\Category.cs",
+              "ToolTip": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Models\\Category.cs",
+              "RelativeToolTip": "Models\\Category.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-21T10:07:50.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAGYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-21T10:07:08.242Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Order\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Order\\Index.cshtml",
+              "RelativeToolTip": "Views\\Order\\Index.cshtml",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAAAEMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-21T10:06:51.131Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAAAKcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-21T10:06:17.735Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Home\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Details.cshtml",
+              "ToolTip": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Home\\Details.cshtml",
+              "RelativeToolTip": "Views\\Home\\Details.cshtml",
+              "ViewState": "AgIAAOQAAAAAAAAAAAAAAOAAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-21T10:05:45.611Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_CategoryFilter.cshtml",
+              "DocumentMoniker": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Home\\_CategoryFilter.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\_CategoryFilter.cshtml",
+              "ToolTip": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Home\\_CategoryFilter.cshtml",
+              "RelativeToolTip": "Views\\Home\\_CategoryFilter.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABcAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-21T10:05:27.87Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_CategoryDropdown.cshtml",
+              "DocumentMoniker": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Home\\_CategoryDropdown.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\_CategoryDropdown.cshtml",
+              "ToolTip": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Home\\_CategoryDropdown.cshtml",
+              "RelativeToolTip": "Views\\Home\\_CategoryDropdown.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-21T10:05:17.385Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Chat\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Chat\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Phan Ngoc Hien\\source\\repos\\2280600919-PhanNgocHien-Nhom8\\Views\\Chat\\Index.cshtml",
+              "RelativeToolTip": "Views\\Chat\\Index.cshtml",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAAAJIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-21T10:04:56.935Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

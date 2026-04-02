@@ -1,0 +1,23 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Quản lý tài khoản</h1>
+
+<div>
+    <h4>Thay đổi cài đặt tài khoản của bạn</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-3">
+            @* Dòng này sẽ gọi thanh menu điều hướng *@
+            <partial name="_ManageNav" />
+        </div>
+        <div class="col-md-9">
+            @RenderBody()
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

@@ -1,0 +1,31 @@
+﻿@model IEnumerable<Category>
+
+@{
+    var currentCategoryId = ViewBag.CurrentCategoryId as int?;
+    var currentPriceFilter = ViewBag.CurrentPriceFilter as string;
+    var level = (int?)ViewBag.Level ?? 0;
+}
+
+<ul class="list-unstyled ps-0">
+    @foreach (var category in Model)
+    {
+        <li style="padding-left: @(level * 20)px;">
+
+            <a asp-action="Index"
+               asp-route-categoryId="@category.Id"
+               asp-route-priceFilter="@currentPriceFilter"
+               class="text-decoration-none d-block py-1 @(category.Id == currentCategoryId ? "text-primary fw-bold" : "text-dark")">
+                @category.Name
+            </a>
+
+            @if (category.SubCategories != null && category.SubCategories.Any())
+            {
+                var childViewData = new ViewDataDictionary(ViewData);
+                childViewData.Remove("Level"); 
+                childViewData.Add("Level", level + 1);
+
+                @await Html.PartialAsync("_CategoryFilter", category.SubCategories, childViewData)
+            }
+        </li>
+    }
+</ul>

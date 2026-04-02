@@ -1,0 +1,42 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using _2280600919_PhanNgocHien_Nhom8.Models;
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var user = await UserManager.GetUserAsync(User);
+        var isAdmin = await UserManager.IsInRoleAsync(user, "ROLE_ADMIN");
+
+        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Xin chào, @user.FullName!</a>
+
+        @if (User.IsInRole("ROLE_CUSTOMER"))
+        {
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-controller="Order" asp-action="Index">Đơn hàng của tôi</a>
+        </li>
+        }
+        if (isAdmin)
+        {
+                <li class="nav-item">
+                    <a class="nav-link text-primary" asp-controller="Admin" asp-action="Index">Trang Admin</a>
+                </li>
+        }
+
+        <li class="nav-item">
+            <form class="form-inline" asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="nav-link btn btn-link text-dark">Đăng xuất</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Đăng ký</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,171 @@
+﻿@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Quản lý Đơn hàng";
+    Layout = "_AdminLayout";
+    var currentSearch = ViewData["CurrentSearch"] as string;
+    var currentStatusFilter = ViewData["CurrentStatusFilter"] as string;
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-light">
+        <div class="row align-items-center gy-3">
+            <div class="col-md-5">
+                <h1 class="h3 mb-md-0">@ViewData["Title"]</h1>
+            </div>
+            <div class="col-md-7">
+                <div class="d-flex justify-content-md-end align-items-center gap-2">
+                    <div class="btn-group">
+                        <a asp-action="Orders" asp-route-searchTerm="@currentSearch" class="btn btn-outline-secondary @(string.IsNullOrEmpty(currentStatusFilter) ? "active" : "")">Tất cả</a>
+                        <a asp-action="Orders" asp-route-statusFilter="Chờ Xác nhận" asp-route-searchTerm="@currentSearch" class="btn btn-outline-secondary @(currentStatusFilter == "Chờ Xác nhận" ? "active" : "")">Chờ Xác nhận</a>
+                        <a asp-action="Orders" asp-route-statusFilter="Hoàn thành" asp-route-searchTerm="@currentSearch" class="btn btn-outline-secondary @(currentStatusFilter == "Hoàn thành" ? "active" : "")">Hoàn thành</a>
+                        <a asp-action="Orders" asp-route-statusFilter="Đã hủy" asp-route-searchTerm="@currentSearch" class="btn btn-outline-secondary @(currentStatusFilter == "Đã hủy" ? "active" : "")">Đã hủy</a>
+                    </div>
+                    <form asp-action="Orders" method="get" class="d-flex">
+                        <input type="hidden" name="statusFilter" value="@currentStatusFilter" />
+                        <div class="input-group" style="width: 250px;">
+                            <input type="text" name="searchTerm" class="form-control" placeholder="Tìm kiếm..." value="@currentSearch" />
+                            <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        @if (!string.IsNullOrEmpty(currentSearch))
+        {
+            <div class="alert alert-info m-3">
+                Đang hiển thị kết quả cho: <strong>"@currentSearch"</strong>.
+                <a asp-action="Orders" asp-route-statusFilter="@currentStatusFilter" class="alert-link">Xóa bộ lọc tên</a>
+            </div>
+        }
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Khách hàng</th>
+                        <th>Ngày đặt</th>
+                        <th>Thành tiền</th>
+                        <th class="text-center">Trạng thái</th>
+                        <th class="text-center" style="width: 15%;">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+                                <td><strong>#@order.Id</strong></td>
+                                <td>@order.User?.FullName<br><small class="text-muted">@order.User?.Email</small></td>
+                                <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td class="fw-bold text-danger">
+                                    @order.TotalAmount.ToString("N0") VNĐ
+                                    @if (!string.IsNullOrEmpty(order.AppliedVoucherCode))
+                                    {
+                                        <i class="bi bi-tag-fill text-success" title="Đã áp dụng mã: @order.AppliedVoucherCode"></i>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @{
+                                        var statusClass = order.Status switch
+                                        {
+                                            "Hoàn thành" => "bg-success",
+                                            "Chờ Xác nhận" => "bg-warning text-dark",
+                                            "Đã hủy" => "bg-danger",
+                                            _ => "bg-secondary"
+                                        };
+                                        if (order.OrderDetails.Any(d => d.Product?.IsHidden ?? false))
+                                        {
+                                            <i class="bi bi-exclamation-triangle-fill text-danger" title="Đơn hàng chứa sản phẩm đã bị ẩn!"></i>
+                                        }
+                                    }
+                                    <span class="badge @statusClass">@order.Status</span>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#details-@order.Id">
+                                        Xem chi tiết
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="6" class="p-0" style="border:0;">
+                                    <div class="collapse" id="details-@order.Id">
+                                        <div class="p-3" style="background-color: #f8f9fa;">
+                                            <h5>Chi tiết đơn hàng #@order.Id</h5>
+                                            <table class="table table-sm table-bordered bg-white">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sản phẩm</th>
+                                                        <th class="text-center">Số lượng</th>
+                                                        <th class="text-end">Đơn giá</th>
+                                                        <th class="text-end">Thành tiền</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var detail in order.OrderDetails)
+                                                    {
+                                                        <tr class="@(detail.Product?.IsHidden ?? false ? "table-danger" : "")">
+                                                            <td>
+                                                                @detail.Product?.Name
+                                                                @if (detail.Product?.IsHidden ?? false)
+                                                                {
+                                                                    <span class="badge bg-danger ms-2">Đã ẩn</span>
+                                                                }
+                                                            </td>
+                                                            <td class="text-center">@detail.Quantity</td>
+                                                            <td class="text-end">@detail.Price.ToString("N0") VNĐ</td>
+                                                            <td class="text-end">@((detail.Quantity * detail.Price).ToString("N0")) VNĐ</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <td colspan="3" class="text-end">Tạm tính</td>
+                                                        <td class="text-end">@order.SubTotal.ToString("N0") VNĐ</td>
+                                                    </tr>
+                                                    @if (!string.IsNullOrEmpty(order.AppliedVoucherCode))
+                                                    {
+                                                        <tr class="text-success">
+                                                            <td colspan="3" class="text-end">Giảm giá (Mã: @order.AppliedVoucherCode)</td>
+                                                            <td class="text-end">-@((order.SubTotal - order.TotalAmount).ToString("N0")) VNĐ</td>
+                                                        </tr>
+                                                    }
+                                                    <tr class="table-light">
+                                                        <td colspan="3" class="text-end fw-bold">Thành tiền</td>
+                                                        <td class="text-end fw-bold text-danger">@order.TotalAmount.ToString("N0") VNĐ</td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                            @if (order.Status == "Chờ Xác nhận")
+                                            {
+                                                <div class="text-end d-flex justify-content-end gap-2">
+                                                    <form asp-action="CancelOrder" asp-route-orderId="@order.Id" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn HỦY đơn hàng này không?');">
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn btn-outline-danger">Hủy Đơn</button>
+                                                    </form>
+                                                    <form asp-action="ConfirmOrder" asp-route-orderId="@order.Id" method="post">
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn btn-primary">Xác nhận & Hoàn thành</button>
+                                                    </form>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center p-4">Không tìm thấy đơn hàng nào phù hợp với điều kiện.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Lịch sử Đơn hàng";
+    var currentSearch = ViewData["CurrentSearch"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+
+    <form asp-action="Index" method="get" style="width: 300px;">
+        <div class="input-group">
+            <input type="text" name="searchTerm" class="form-control" placeholder="Tìm theo Mã đơn hoặc Tên SP..." value="@currentSearch" />
+            <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+        </div>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    if (!string.IsNullOrEmpty(currentSearch))
+    {
+        <div class="alert alert-warning">Không tìm thấy đơn hàng nào khớp với từ khóa "<strong>@currentSearch</strong>".</div>
+    }
+    else
+    {
+        <div class="alert alert-info">Bạn chưa có đơn hàng nào. <a asp-controller="Home" asp-action="Index" class="alert-link">Bắt đầu mua sắm ngay!</a></div>
+    }
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã Đơn hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Tổng tiền</th>
+                    <th class="text-center">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td><strong>#@order.Id</strong></td>
+                        <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @{
+                                var statusClass = order.Status switch
+                                {
+                                    "Hoàn thành" => "bg-success",
+                                    "Chờ Xác nhận" => "bg-warning text-dark",
+                                    "Đã hủy" => "bg-danger",
+                                    _ => "bg-secondary"
+                                };
+                            }
+                            <span class="badge @statusClass">@order.Status</span>
+                        </td>
+                        <td class="text-end fw-bold text-danger">@order.TotalAmount.ToString("N0") VNĐ</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#details-@order.Id">
+                                Xem chi tiết
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="5" class="p-0" style="border:0;">
+                            <div class="collapse" id="details-@order.Id">
+                                <div class="p-3 bg-light">
+                                    <h5 class="mb-3">Chi tiết đơn hàng #@order.Id</h5>
+                                    <table class="table table-sm table-bordered bg-white">
+                                        <thead>
+                                            <tr>
+                                                <th>Sản phẩm</th>
+                                                <th class="text-center">Số lượng</th>
+                                                <th class="text-end">Đơn giá</th>
+                                                <th class="text-end">Thành tiền</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var detail in order.OrderDetails)
+                                            {
+                                                <tr>
+                                                    <td>@detail.Product?.Name</td>
+                                                    <td class="text-center">@detail.Quantity</td>
+                                                    <td class="text-end">@detail.Price.ToString("N0") VNĐ</td>
+                                                    <td class="text-end">@((detail.Quantity * detail.Price).ToString("N0")) VNĐ</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="3" class="text-end">Tạm tính</td>
+                                                <td class="text-end">@order.SubTotal.ToString("N0") VNĐ</td>
+                                            </tr>
+                                            @if (!string.IsNullOrEmpty(order.AppliedVoucherCode))
+                                            {
+                                                <tr class="text-success">
+                                                    <td colspan="3" class="text-end">Giảm giá (@order.AppliedVoucherCode)</td>
+                                                    <td class="text-end">-@((order.SubTotal - order.TotalAmount).ToString("N0")) VNĐ</td>
+                                                </tr>
+                                            }
+                                            <tr class="table-light">
+                                                <td colspan="3" class="text-end fw-bold">Thành tiền</td>
+                                                <td class="text-end fw-bold text-danger">@order.TotalAmount.ToString("N0") VNĐ</td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

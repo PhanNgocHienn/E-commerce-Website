@@ -1,0 +1,83 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Tạo Sản phẩm";
+    Layout = "_AdminLayout";
+}
+
+<form asp-action="CreateProduct" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+            <span class="text-muted">Điền thông tin chi tiết cho sản phẩm mới.</span>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Products" class="btn btn-secondary">Hủy bỏ</a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Tạo mới
+            </button>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Thông tin chi tiết</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="CategoryId" class="form-label"></label>
+                            <select asp-for="CategoryId" class="form-control select2-category" asp-items="@(ViewData["CategoryId"] as SelectList)">
+                                <option value="">-- Chọn danh mục --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Price" class="form-label"></label>
+                            <input asp-for="Price" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Hình ảnh</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label asp-for="ImageFile" class="form-label">Tải lên hình ảnh</label>
+                        <input asp-for="ImageFile" class="form-control" />
+                        <span asp-validation-for="ImageFile" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            $('.select2-category').select2({
+                placeholder: "Nhập để tìm kiếm danh mục...",
+                allowClear: true
+            });
+        });
+    </script>
+}

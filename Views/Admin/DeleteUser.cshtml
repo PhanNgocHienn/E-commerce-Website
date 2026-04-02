@@ -1,0 +1,25 @@
+﻿@model AppUser
+@{
+    ViewData["Title"] = "Xác nhận Xóa Người dùng";
+    Layout = "_AdminLayout";
+}
+
+<h1>@ViewData["Title"]</h1>
+<h3 class="text-danger">Bạn có chắc chắn muốn xóa người dùng này không?</h3>
+<p class="text-danger">Hành động này không thể hoàn tác.</p>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Họ Tên:</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+
+        <dt class="col-sm-3">Email:</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+    </dl>
+
+    <form asp-action="DeleteUser" method="post">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Xóa Vĩnh Viễn" class="btn btn-danger" /> |
+        <a asp-action="Users">Hủy bỏ</a>
+    </form>
+</div>

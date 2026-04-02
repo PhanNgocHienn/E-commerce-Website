@@ -1,0 +1,161 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using _2280600919_PhanNgocHien_Nhom8.Models
+@inject UserManager<AppUser> UserManager
+
+@{
+    ViewData["Title"] = "Hỗ trợ Trực tuyến";
+    var currentUser = await UserManager.GetUserAsync(User);
+    var currentUserId = currentUser?.Id; 
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <h2 class="text-center mb-4">@ViewData["Title"]</h2>
+            <div class="card shadow-sm">
+                <div class="chat-container">
+                    <div id="messagesList">
+                        <p class="text-muted text-center"><em>Bắt đầu cuộc trò chuyện...</em></p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="input-group">
+                            <input type="text" id="messageInput" class="form-control" placeholder="Nhập tin nhắn..." disabled />
+                            <button class="btn btn-primary" id="sendButton" disabled>Gửi <i class="bi bi-send"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <style>
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+
+        #messagesList {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .message-row {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .message-bubble {
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 70%;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+
+        .message-row.received {
+            justify-content: flex-start;
+        }
+
+            .message-row.received .message-bubble {
+                background-color: #f1f0f0;
+                border-bottom-left-radius: 5px;
+            }
+
+        .message-row.sent {
+            justify-content: flex-end;
+        }
+
+            .message-row.sent .message-bubble {
+                background-color: #007bff;
+                color: white;
+                border-bottom-right-radius: 5px;
+            }
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl("/chatHub")
+                .build();
+
+            const currentUserId = "@currentUserId"; 
+            const messageInput = document.getElementById("messageInput");
+            const sendButton = document.getElementById("sendButton");
+            const messagesList = document.getElementById("messagesList");
+
+            function addMessageToChat(userId, userFullName, message, isAdmin) {
+                const messageRow = document.createElement('div');
+                messageRow.className = 'message-row';
+
+                const messageType = userId === currentUserId ? 'sent' : 'received';
+                messageRow.classList.add(messageType);
+
+                const messageBubble = document.createElement('div');
+                messageBubble.className = 'message-bubble';
+
+                const senderP = document.createElement('p');
+                senderP.className = 'message-sender';
+                senderP.textContent = (messageType === 'sent') ? 'Bạn' : userFullName;
+
+                if (isAdmin) {
+                    const adminBadge = document.createElement('span');
+                    adminBadge.className = 'badge bg-primary ms-2';
+                    adminBadge.textContent = 'Admin';
+                    senderP.appendChild(adminBadge);
+                }
+
+                const messageP = document.createElement('p');
+                messageP.className = 'mb-0';
+                messageP.textContent = message;
+
+                messageBubble.appendChild(senderP);
+                messageBubble.appendChild(messageP);
+                messageRow.appendChild(messageBubble);
+                messagesList.appendChild(messageRow);
+
+                messagesList.scrollTop = messagesList.scrollHeight;
+            }
+
+            connection.on("ReceiveMessage", function (userId, userFullName, message, isAdmin) {
+                addMessageToChat(userId, userFullName, message, isAdmin);
+            });
+
+            connection.start().then(function () {
+                messagesList.innerHTML = '<p class="text-muted text-center"><em>Kết nối thành công!</em></p>';
+                sendButton.disabled = false;
+                messageInput.disabled = false;
+                messageInput.focus();
+            }).catch(function (err) {
+                messagesList.innerHTML = '<p class="text-danger text-center"><em>Không thể kết nối đến máy chủ chat.</em></p>';
+                return console.error(err.toString());
+            });
+
+            function sendMessage() {
+                const message = messageInput.value.trim();
+                if (message) {
+                    connection.invoke("SendMessage", message).catch(err => console.error(err.toString()));
+                    messageInput.value = "";
+                    messageInput.focus();
+                }
+            }
+
+            sendButton.addEventListener("click", sendMessage);
+            messageInput.addEventListener("keyup", function(event) {
+                if (event.key === "Enter") {
+                    sendMessage();
+                }
+            });
+        });
+    </script>
+}

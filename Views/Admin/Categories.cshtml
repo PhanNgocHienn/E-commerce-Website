@@ -1,0 +1,58 @@
+﻿@model IEnumerable<Category>
+@{
+    ViewData["Title"] = "Quản lý Danh mục";
+    Layout = "_AdminLayout";
+}
+
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    </div>
+    <div class="col-md-6 text-md-end">
+        <a asp-action="CreateCategory" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Tạo danh mục mới
+        </a>
+    </div>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">Cấu trúc Danh mục</h5>
+    </div>
+    <div class="card-body p-0">
+        @await Html.PartialAsync("_CategoryTree", Model)
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var collapseElements = [].slice.call(document.querySelectorAll('.collapse'));
+
+            collapseElements.forEach(function (collapseEl) {
+                var buttonIcon = document.querySelector(`a[data-bs-target="#${collapseEl.id}"] i`);
+
+                if (buttonIcon) {
+                    buttonIcon.style.transition = 'transform 0.2s ease-in-out';
+
+                    collapseEl.addEventListener('show.bs.collapse', function () {
+                        buttonIcon.style.transform = 'rotate(90deg)';
+                    });
+
+                    collapseEl.addEventListener('hide.bs.collapse', function () {
+                        buttonIcon.style.transform = 'rotate(0deg)';
+                    });
+                }
+            });
+        });
+    </script>
+}

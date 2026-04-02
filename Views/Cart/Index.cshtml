@@ -1,0 +1,112 @@
+﻿@using _2280600919_PhanNgocHien_Nhom8.ViewModels
+@model List<CartItemViewModel>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (Model != null && Model.Any())
+{
+    <form asp-action="UpdateCart" method="post">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Giá</th>
+                    <th style="width: 15%;">Số lượng</th>
+                    <th class="text-end">Thành tiền</th>
+                    <th class="text-center"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="@(string.IsNullOrEmpty(Model[i].ImageUrl) ? "/images/placeholder.png" : Model[i].ImageUrl)" width="60" class="me-3 rounded" />
+                                <input type="hidden" asp-for="@Model[i].ProductId" />
+                                <span>@Model[i].ProductName</span>
+                            </div>
+                        </td>
+                        <td>@Model[i].Price.ToString("N0") VNĐ</td>
+                        <td>
+                            <input type="number" asp-for="@Model[i].Quantity" class="form-control" min="1" style="width: 80px;" />
+                        </td>
+                        <td class="text-end">@Model[i].SubTotal.ToString("N0") VNĐ</td>
+                        <td class="text-center">
+                            <a asp-action="RemoveFromCart" asp-route-productId="@Model[i].ProductId" class="btn btn-sm btn-outline-danger" title="Xóa sản phẩm">
+                                <i class="bi bi-x-lg"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="text-end mb-4">
+            <button type="submit" class="btn btn-info">Cập nhật giỏ hàng</button>
+        </div>
+    </form>
+
+    <div class="row mt-4 justify-content-between">
+        <div class="col-lg-5 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Mã giảm giá</h5>
+                    @if (TempData["VoucherError"] != null)
+                    {
+                        <div class="alert alert-danger mb-2">@TempData["VoucherError"]</div>
+                    }
+                    @if (TempData["VoucherSuccess"] != null)
+                    {
+                        <div class="alert alert-success mb-2">@TempData["VoucherSuccess"]</div>
+                    }
+
+                    <form asp-controller="Cart" asp-action="ApplyVoucher" method="post">
+                        <div class="input-group">
+                            <input type="text" name="voucherCode" class="form-control" placeholder="Nhập mã giảm giá..." />
+                            <button type="submit" class="btn btn-primary">Áp dụng</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>Tạm tính:</span>
+                    <span>@ViewBag.SubTotal.ToString("N0") VNĐ</span>
+                </li>
+                @if (ViewBag.DiscountAmount > 0)
+                {
+                    <li class="list-group-item d-flex justify-content-between text-success">
+                        <span>Giảm giá (@ViewBag.VoucherCode):</span>
+                        <span>-@ViewBag.DiscountAmount.ToString("N0") VNĐ</span>
+                    </li>
+                }
+                <li class="list-group-item d-flex justify-content-between bg-light">
+                    <strong class="fs-5">Tổng cộng:</strong>
+                    <strong class="fs-5 text-danger">@ViewBag.FinalTotal.ToString("N0") VNĐ</strong>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Tiếp tục mua sắm
+        </a>
+        <form asp-action="Checkout" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-primary btn-lg">Thanh toán (COD) <i class="bi bi-arrow-right"></i></button>
+        </form>
+    </div>
+}
+else
+{
+    <p class="alert alert-warning">Giỏ hàng của bạn đang trống.</p>
+}

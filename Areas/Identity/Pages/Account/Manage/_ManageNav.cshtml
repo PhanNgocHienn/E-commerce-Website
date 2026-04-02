@@ -1,0 +1,14 @@
+﻿@inject SignInManager<AppUser> SignInManager
+@using _2280600919_PhanNgocHien_Nhom8.Helpers@using _2280600919_PhanNgocHien_Nhom8.Helpers
+@{
+    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+}
+<ul class="nav nav-pills flex-column">
+    <li class="nav-item"><a class="nav-link @ManageNavPages.IndexNavClass(ViewContext)" id="profile" asp-page="./Index">Hồ sơ</a></li>
+    <li class="nav-item"><a class="nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)" id="change-password" asp-page="./ChangePassword">Đổi mật khẩu</a></li>
+    <li class="nav-item"><a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" id="two-factor" asp-page="./TwoFactorAuthentication">Bảo mật hai yếu tố</a></li>
+
+    @* Thêm link đến các trang đã có *@
+    <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="Index">Đơn hàng của tôi</a></li>
+    <li class="nav-item"><a class="nav-link" asp-controller="Wishlist" asp-action="Index">Danh sách yêu thích</a></li>
+</ul>
